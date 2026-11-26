@@ -121,3 +121,16 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 ADMIN_SITE_HEADER = 'Pizza Mama Administration'
 ADMIN_SITE_TITLE = 'Pizza Mama Admin'
 ADMIN_INDEX_TITLE = 'Gestion du site Pizza Mama'
+
+# Sécurité HTTPS, uniquement en production (DEBUG=False)
+if not DEBUG:
+    # Render reçoit le HTTPS et transmet la requête à Django en HTTP :
+    # cet en-tête indique à Django que la requête d'origine était bien en HTTPS
+    SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+    # Redirige automatiquement toute visite en HTTP vers HTTPS
+    SECURE_SSL_REDIRECT = True
+    # Les cookies de session et CSRF ne sont envoyés qu'en HTTPS
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+    # Demande au navigateur d'utiliser HTTPS pendant 1 heure (HSTS)
+    SECURE_HSTS_SECONDS = 3600
