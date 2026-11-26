@@ -167,6 +167,12 @@
         <form method="post" class="card reservation-form">
             {% csrf_token %}
 
+                        {% for message in messages %}
+                {% if 'reservation' in message.tags %}
+                    <div class="flash flash--{{ message.level_tag }}">{{ message }}</div>
+                {% endif %}
+            {% endfor %}
+
             <div class="form-grid">
                 <div class="form-field">
                     <label for="id_nom">Nom</label>

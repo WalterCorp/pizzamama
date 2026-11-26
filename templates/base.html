@@ -41,10 +41,12 @@
         </div>
     </header>
 
-    {% if messages %}
+        {% if messages %}
         <div class="container flash-stack">
             {% for message in messages %}
-                <div class="flash flash--{{ message.tags|default:'info' }}">{{ message }}</div>
+                {% if 'reservation' not in message.tags %}
+                    <div class="flash flash--{{ message.tags|default:'info' }}">{{ message }}</div>
+                {% endif %}
             {% endfor %}
         </div>
     {% endif %}

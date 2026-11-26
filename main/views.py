@@ -1,5 +1,6 @@
 from django.contrib import messages
 from django.shortcuts import redirect, render
+from django.urls import reverse              
 from menu.models import Pizza
 from .forms import ReservationForm
 
@@ -16,9 +17,10 @@ def index(request):
             form.save()
             messages.success(
                 request,
-                "Votre demande de réservation a bien été prise en compte. Nous vous recontacterons si nécessaire."
+                "Votre demande de réservation a bien été prise en compte. Nous vous recontacterons si nécessaire.",
+                extra_tags='reservation',
             )
-            return redirect('main:index')
+            return redirect(f"{reverse('main:index')}#reservation")
     else:
         form = ReservationForm()
 
